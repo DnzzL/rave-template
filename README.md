@@ -247,6 +247,18 @@ DATABASE_URL=sqlite:./app.db ./rave-backend
 
 ---
 
+## 🔐 Need Authentication?
+
+See **[AUTH.md](./AUTH.md)** for a complete guide to adding:
+- User registration & login
+- Session management
+- Password hashing with Argon2
+- Protected routes
+
+**Quick enable:** Uncomment auth deps in `backend/Cargo.toml`, run migrations, follow the guide.
+
+---
+
 ## 🎭 Examples
 
 ### todo-app (Included)
@@ -280,7 +292,14 @@ At what scale? Your MVP with 12 users? SQLite handles **millions** of rows. By t
 
 ### "Where's the authentication?"
 
-Not included. Add it when you need it. Most side projects fail before they need login. Use [axum-login](https://github.com/gburtini/axum-login) when ready.
+See **[AUTH.md](./AUTH.md)** for a complete step-by-step guide to adding:
+- User registration & login
+- Session management with `tower-sessions`
+- Password hashing with Argon2
+- Protected routes
+- Frontend integration
+
+We don't include auth by default because **most side projects fail before they need login**. Add it when you have users to protect, not before.
 
 ### "Can I use Vue/Svelte/Solid?"
 
