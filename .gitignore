@@ -1,0 +1,33 @@
+# Backend
+target/
+*.db
+**/data.db
+
+# Frontend
+**node_modules/
+dist/
+*.local
+
+# Build artifacts
+*.o
+*.a
+*.so
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

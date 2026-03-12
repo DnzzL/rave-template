@@ -1,0 +1,32 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.13.0/.schema/devbox.schema.json",
+  "packages": [
+    "rustup@latest",
+    "nodejs@22",
+    "sqlx-cli@latest",
+    "sqlite@latest",
+    "cargo-watch@latest"
+  ],
+  "shell": {
+    "init_hook": [
+      "rustup default stable 2>/dev/null || true",
+      "echo '✓ RAVE development environment ready'",
+      "echo '  - Rust:' $(rustc --version 2>/dev/null || echo 'installing...')",
+      "echo '  - Node:' $(node --version)",
+      "echo '  - npm:' $(npm --version)",
+      "echo '  - cargo-watch:' $(cargo watch --version 2>/dev/null || echo 'installed')",
+      "echo ''"
+    ],
+    "scripts": {
+      "dev:backend":                "cd backend && sqlx migrate run && cargo test && cargo run",
+      "dev:backend:watch":          "cd backend && sqlx migrate run && cargo watch -x run",
+      "dev:frontend":               "cd frontend && npm install && npm run dev",
+      "dev:examples":               "echo 'Starting examples...' && echo 'Backend: http://localhost:3000' && echo 'Frontend: http://localhost:5173'",
+      "dev:examples:todo:backend":  "cd examples/todo-app/backend && sqlx migrate run && cargo test && cargo run",
+      "dev:examples:todo:backend:watch": "cd examples/todo-app/backend && sqlx migrate run && cargo watch -x run",
+      "dev:examples:todo:frontend": "cd examples/todo-app/frontend && npm install && npm run dev",
+      "build":                      "cd frontend && npm install && npm run build",
+      "test":                       "cd backend && cargo test && cd ../frontend && npm install && npm run build"
+    }
+  }
+}
